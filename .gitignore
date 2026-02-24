@@ -1,0 +1,21 @@
+# Python Environment
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Node/React Environment
+node_modules/
+dist/
+.eslintcache
+
+# Project Specific
+.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+data/
+
+# OS Specific
+.DS_Store
+Thumbs.db

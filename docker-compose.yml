@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+  # 1. MongoDB Database
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  # 2. Ollama for Llama 3
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  # 3. FastAPI Backend
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - ollama
+    environment:
+      - MONGO_URI=mongodb://db:27017
+      - OLLAMA_HOST=http://ollama:11434
+
+  # 4. React Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
+  ollama_data:

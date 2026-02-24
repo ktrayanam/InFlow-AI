@@ -1,0 +1,13 @@
+# --- BACKEND (Python) ---
+fastapi
+uvicorn
+pydantic
+python-dotenv
+ollama
+numpy
+pymongo
+pypdf
+python-docx
+pandas
+openpyxl
+python-multipart
